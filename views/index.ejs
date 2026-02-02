@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-zinc-700 text-white">
+    <form class="p-10" action="/submit" method="post">
+      <input
+        class="block text-black rounded-md w-full p-2"
+        type="text"
+        placeholder="Enter the title here..."
+        name="title"
+        required
+      />
+      <textarea
+        class="block text-black mt-3 rounded-md resize-none w-full p-2 h-32"
+        name="desc"
+        placeholder="Enter description here..."
+        required
+      ></textarea>
+      <input
+        type="submit"
+        value="Submit"
+        class="bg-blue-500 px-4 py-2 mt-3 rounded-lg cursor-pointer"
+      />
+    </form>
+    <div class="files px-10 flex gap-5 flex-wrap">
+      <% if(files.length > 0) { %> <% files.forEach((file) => { %>
+      <div class="file p-4 bg-zinc-900 rounded-md shadow-md shadow-slate-600 min-w-72">
+        <h3 class="text-3xl font-bold"><%= file %></h3>
+        <div class="flex justify-between mt-5">
+          <a href="/file/<%= file %>" class="text-blue-500">Read file</a>
+          <a href="/edit/<%= file %>" class="text-zinc-500">Edit filename</a>
+        </div>
+      </div>
+      <% }) %> <% } else { %>
+      <h3 class="text-zinc-300 font-semibold">No files created yet.</h3>
+      <% } %>
+    </div>
+  </body>
+</html>
